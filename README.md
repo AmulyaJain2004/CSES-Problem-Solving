@@ -1,2 +1,2 @@
 # CSES-Problem-Solving
-CSES Problem Solution
+CSES Problems Solution
