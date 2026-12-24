@@ -18,10 +18,12 @@ int main() {
         cin >> a[i];
     }
     ll moves = 0;
-    for (int i = 1; i < n; i++) {
-        if (a[i] < a[i-1]) {
-            moves += a[i-1] - a[i];
+    ll localmax = a[0];
+    for (int i = 0; i < n; i++) {
+        if (a[i] > localmax) {
+            localmax = a[i];
         }
+        moves += localmax - a[i];
     }
     cout << moves;
 }
