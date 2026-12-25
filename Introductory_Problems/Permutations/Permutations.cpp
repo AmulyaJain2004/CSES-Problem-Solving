@@ -13,24 +13,35 @@ int main() {
     cin.tie(nullptr);
     int n;
     cin >> n;
-    int num = n;
+    if (n == 1) {
+        cout << 1;
+        return 0;
+    }
+    if (n == 2 || n == 3) {
+        cout << "NO SOLUTION";
+        return 0;
+    }
+    int l = 2;
+    int r = n;
+    if (r % 2 != 0) {
+        r --;
+    }
     vector<ll> a(n);
-    if (num % 2 != 0) {
-        num --;
+    for (int i = 0; i <= n/2 && l <= r; i++) {
+        a[i] = l;
+        l += 2;
     }
-    for (int i = 0; i <= n/2; i++) {
-        a[i] = num;
-        num -= 2;
+    l = 1;
+    r = n;
+    if (r % 2 != 1) {
+        r --;
     }
-    num = n;
-    if (num % 2 != 1) {
-        num --;
-    }
-    for (int i = n/2; i < n; i++) {
-        a[i] = num;
-        num -= 2;
+    for (int i = n/2; i <= n && l <= r; i++) {
+        a[i] = l;
+        l += 2;
     }
     for (int i = 0; i < n; i++) {
         cout << a[i] << " ";
     }
+    return 0;
 }
