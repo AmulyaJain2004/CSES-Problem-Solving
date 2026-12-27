@@ -19,10 +19,10 @@ int main() {
         ll n = max(x, y);
         ll minval = (n-1)*(n-1) + 1;
         if (n % 2 == 0) {
-            cout << abs(y-1) + abs(x-n) + minval << "\n"; // distance between matrix[1][n] and matrix[x][y] (to find) & finally add it to start min value
+            cout << abs(y-1) + abs(x-n) + minval << "\n"; // distance between matrix[1][n] and matrix[y][x] (to find) & finally add it to start min value
         }
         else { // n % 2 == 1
-            cout << abs(y-n) + abs(x-1) + minval << "\n"; // distance between matrix[n][1] and matrix[x][y] (to find) & finally add it to start min value
+            cout << abs(y-n) + abs(x-1) + minval << "\n"; // distance between matrix[n][1] and matrix[y][x] (to find) & finally add it to start min value
         }
     }
     return 0;
